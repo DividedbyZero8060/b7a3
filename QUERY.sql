@@ -30,12 +30,14 @@ CREATE TABLE Users (
 -- =========================================================================
 -- 2. CREATE MATCHES TABLE
 -- =========================================================================
+CREATE TYPE m_status AS ENUM('Available','Selling Fast','Sold Out','Postponed');
+
 CREATE TABLE Matches (
-    match_id TYPE,
-    fixture TYPE,
-    tournament_category TYPE,
-    base_ticket_price TYPE,
-    match_status TYPE,
+    match_id serial primary key,
+    fixture TEXT,
+    tournament_category varchar(40),
+    base_ticket_price decimal check(base_ticket_price >= 0.0),
+    match_status m_status
     
     -- Write your constraint to make 'match_id' the Primary Key
     -- Write your check constraint to prevent negative ticket prices
