@@ -99,3 +99,40 @@ INSERT INTO Bookings (booking_id, user_id, match_id, seat_number, payment_status
 (503, 2, 101, 'A-13', 'Confirmed', 150.00),
 (504, 2, 101, NULL, NULL, 150.00),
 (505, 3, 102, 'C-20', 'Pending', 120.00);
+
+
+--query 1
+select * from matches
+where tournament_category = 'Champions League' and
+      match_status = 'Available';
+--query 2
+select * from users
+Where full_name like 'Tanvir%' or full_name ilike '%haque%';
+
+--query 3
+
+select booking_id,user_id,match_id, coalesce(payment_status::text,'Action Required') as payment_status 
+from bookings
+where payment_status is null;
+
+--query 4
+select booking_id, full_name, fixture, total_cost
+from users u join bookings b on u.user_id = b.user_id
+    join matches m on b.match_id = m.match_id;
+
+--query 5
+select users.user_id,full_name,booking_id
+from users left join bookings on users.user_id=bookings.user_id;
+
+--query 6
+select booking_id, match_id, total_cost
+from bookings
+where total_cost > (
+  select avg(total_cost)
+  from bookings
+);
+
+--query 7
+select match_id,fixture,base_ticket_price
+from matches
+order by base_ticket_price desc offset 1 limit 2;
