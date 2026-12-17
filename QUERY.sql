@@ -47,13 +47,21 @@ CREATE TABLE Matches (
 -- =========================================================================
 -- 3. CREATE BOOKINGS TABLE
 -- =========================================================================
+CREATE TYPE payment_status AS ENUM ('Pending', 'Confirmed', 'Cancelled', 'Refunded');
+
 CREATE TABLE Bookings (
-    booking_id TYPE,
-    user_id TYPE,
-    match_id TYPE,
-    seat_number TYPE,
-    payment_status TYPE,
-    total_cost TYPE,
+    booking_id serial primary key,
+    user_id integer,
+    match_id integer,
+    seat_number char(4),
+    payment_status payment_status,
+    total_cost decimal check(total_cost >= 0.0),
+    constraint fk_bookings_user
+    foreign key (user_id)
+    references Users(user_id),
+    constraint fk_bookings_matches
+    foreign key (match_id)
+    references Matches(match_id)
     
     -- Write your constraint to make 'booking_id' the Primary Key
     -- Write your Foreign Key constraint linking 'user_id' to the Users table
